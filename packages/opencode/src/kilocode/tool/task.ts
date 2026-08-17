@@ -71,7 +71,7 @@ export namespace KiloTask {
     const prefixes = Object.keys(input.mcp ?? {}).map((k) => k.replace(/[^a-zA-Z0-9_-]/g, "_") + "_")
     const isMcp = (p: string) => prefixes.some((prefix) => p.startsWith(prefix))
     // `bash` is intentionally excluded — see the doc comment above (#11523).
-    const mutation = new Set(["edit", "notebook_edit", "notebook_execute"])
+    const mutation = new Set(["notebook_edit", "notebook_execute"])
     const inherited = rules.filter(
       (r: Permission.Rule) => r.action === "deny" && (mutation.has(r.permission) || isMcp(r.permission)),
     )
